@@ -1,0 +1,116 @@
+
+
+
+
+
+
+<h1>Editar Superhéroe</h1>
+
+<form id="editarSuperheroeForm" action="/heroes/<%= heroe._id %>?_method=PUT" method="POST">
+  <label for="nombreSuperheroe">Nombre de superhéroe:</label>
+  <input type="text" id="nombreSuperheroe" name="nombreSuperheroe" value="<%= heroe.nombreSuperheroe %>" required />
+
+  <label for="nombreReal">Nombre real:</label>
+  <input type="text" id="nombreReal" name="nombreReal" value="<%= heroe.nombreReal %>" required />
+
+  <label for="edad">Edad:</label>
+  <input type="number" id="edad" name="edad" value="<%= heroe.edad %>" min="0" required />
+
+  <label for="planetaOrigen">Planeta de origen:</label>
+  <input type="text" id="planetaOrigen" name="planetaOrigen" value="<%= heroe.planetaOrigen %>" required />
+
+  <label for="debilidad">Debilidad:</label>
+  <input type="text" id="debilidad" name="debilidad" value="<%= heroe.debilidad %>" required />
+
+  <button type="submit">Actualizar</button>
+</form>
+
+<script>
+  const form = document.getElementById('editarSuperheroeForm');
+
+  form.addEventListener('submit', (e) => {
+    const nombreSuperheroe = document.getElementById('nombreSuperheroe').value.trim();
+    const nombreReal = document.getElementById('nombreReal').value.trim();
+    const edad = document.getElementById('edad').value.trim();
+    const planetaOrigen = document.getElementById('planetaOrigen').value.trim();
+    const debilidad = document.getElementById('debilidad').value.trim();
+
+    if (!nombreSuperheroe || !nombreReal || !edad || !planetaOrigen || !debilidad) {
+      e.preventDefault();
+      alert('Todos los campos son obligatorios');
+    }
+  });
+</script>
+<style>
+    /* Fondo general de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #b3e5fc; /* celeste suave */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Contenedor del formulario */
+form {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-top: 50px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 350px;
+}
+
+/* Títulos */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0277bd; /* azul */
+}
+
+/* Labels */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #01579b;
+}
+
+/* Inputs */
+form input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* Botón */
+form button {
+    width: 100%;
+    padding: 10px;
+    background-color: #0288d1;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0277bd;
+}
+
+</style>
+
+
+
+
+
+
+
+
